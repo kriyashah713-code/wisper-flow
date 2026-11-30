@@ -1,0 +1,54 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --color-cream: #FDF9F6;
+  --color-rose-mist: #F8EFF2;
+  --color-lavender-mist: #F3EFF8;
+  --color-plum-ink: #2A1F26;
+  --color-plum-muted: #5C4D56;
+  --color-rose-accent: #8E3B5E;
+  --color-rose-soft: #B5547B;
+  --color-lavender-accent: #6A5294;
+  --color-warm-border: #E8DCE2;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #FDF9F6;
+    color: #2A1F26;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+@keyframes gentle-ripple {
+  0% {
+    transform: scale(1);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(1.42);
+    opacity: 0;
+  }
+}
+
+.voice-ripple {
+  animation: gentle-ripple 1.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+.voice-ripple-delayed {
+  animation: gentle-ripple 1.8s cubic-bezier(0.16, 1, 0.3, 1) 0.7s infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-ripple,
+  .voice-ripple-delayed {
+    animation: none;
+  }
+}
